@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Monu 💛</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E3047">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%9B%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="floaters" aria-hidden="true"></div>
+
+<main id="app">
+
+<!-- ============ 1. COUNTDOWN ============ -->
+<section class="screen" id="s-countdown" hidden>
+  <div class="inner cd fit">
+    <div class="cd-main">
+      <p class="eyebrow num rise" style="--i:0" data-i18n="cd_date">07 · 12 · 2026</p>
+      <h1 class="cd-title rise" style="--i:1" data-i18n-html="cd_title"></h1>
+      <p class="cd-sub rise" style="--i:2" data-i18n="cd_sub"></p>
+      <div class="tiles">
+        <div class="tile clay t-mint rise tilt" style="--i:3"><b id="cd-d">00</b><span data-i18n="cd_days"></span></div>
+        <div class="tile clay t-ice rise tilt" style="--i:4"><b id="cd-h">00</b><span data-i18n="cd_hours"></span></div>
+        <div class="tile clay t-lav rise tilt" style="--i:5"><b id="cd-m">00</b><span data-i18n="cd_minutes"></span></div>
+        <div class="tile clay t-teal rise tilt" style="--i:6"><b id="cd-s">00</b><span data-i18n="cd_seconds"></span></div>
+      </div>
+    </div>
+    <div class="cd-side">
+      <button class="gift wiggle" id="cd-gift" type="button" data-i18n-aria="gift_aria">
+        <span class="gift-glow"></span>
+        <svg class="gift-lid" viewBox="0 0 200 92" aria-hidden="true"><use href="#gift-lid"/></svg>
+        <svg class="gift-body" viewBox="0 0 200 150" aria-hidden="true"><use href="#gift-body"/></svg>
+      </button>
+      <div class="player rise tilt" style="--i:4" id="player">
+        <div class="pl-head"><span class="pl-label" data-i18n="lyrics"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <p class="pl-lyric" id="pl-lyric" lang="en">♪ ♪ ♪</p>
+        <div class="pl-row">
+          <img class="pl-cover" src="assets/img/song-cover.jpg" alt="" width="56" height="56">
+          <div class="pl-meta"><b lang="en">Mustard Fields in the Rain</b><span lang="en">Honu</span></div>
+          <button class="pl-play" id="pl-play" type="button" data-i18n-aria="play">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+        </div>
+        <div class="pl-bar" id="pl-bar"><i id="pl-fill"></i></div>
+        <div class="pl-times num"><span id="pl-cur">0:00</span><span id="pl-dur">2:19</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. WISH ============ -->
+<section class="screen" id="s-wish" hidden>
+  <div class="wish fit">
+    <figure class="wish-card"><img src="assets/img/monu-card.jpg" alt="Monu" decoding="async"></figure>
+    <div class="wish-text" lang="en">
+      <p class="wl w-today" data-at="1.9"><span class="w-badge">Today is</span></p>
+      <p class="wl w-date" data-at="2.7"><b>7th</b> December</p>
+      <p class="wl w-its" data-at="3.7">It's your birthday 🎂</p>
+      <!-- the big words are split into letters by app.js so they can bounce in -->
+      <p class="wl w-hb" data-at="6.4"><span class="split hb-1">Happy</span><span class="split hb-2">Birthday</span></p>
+      <p class="wl w-name" data-at="7.6"><span class="split nm">Monu</span><i class="spark sp1"></i><i class="spark sp2"></i><i class="spark sp3"></i></p>
+      <p class="wl w-full" data-at="9.2"><span>Maisha Munni</span></p>
+      <button class="btn w-continue" type="button" data-i18n="continue"></button>
+    </div>
+    <div class="wish-gift-wrap">
+      <span class="rays" aria-hidden="true"></span>
+      <button class="gift big wiggle" id="wish-gift" type="button" data-i18n-aria="gift_aria">
+        <span class="gift-glow"></span>
+        <svg class="gift-lid" viewBox="0 0 200 92" aria-hidden="true"><use href="#gift-lid"/></svg>
+        <svg class="gift-body" viewBox="0 0 200 150" aria-hidden="true"><use href="#gift-body"/></svg>
+      </button>
+      <p class="wish-hint" data-i18n="wish_hint"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. PASSWORD ============ -->
+<section class="screen" id="s-password" hidden>
+  <div class="inner pw fit">
+    <div class="lock-card clay rise tilt" style="--i:0">
+      <svg class="padlock" viewBox="0 0 120 140" aria-hidden="true">
+        <path class="shackle" d="M34 64V44a26 26 0 0 1 52 0v20" fill="none" stroke="#C9A24A" stroke-width="13" stroke-linecap="round"/>
+        <path class="shackle-hi" d="M34 64V44a26 26 0 0 1 52 0v20" fill="none" stroke="#FFE08A" stroke-width="5" stroke-linecap="round"/>
+        <rect x="14" y="60" width="92" height="72" rx="20" fill="#FFB3C7"/>
+        <rect x="14" y="60" width="92" height="72" rx="20" fill="url(#lockShade)"/>
+        <path d="M60 86a9 9 0 0 0-5 16.5V112a5 5 0 0 0 10 0v-9.5A9 9 0 0 0 60 86z" fill="#1F2D3D" opacity=".75"/>
+        <ellipse cx="38" cy="72" rx="14" ry="5" fill="#fff" opacity=".45"/>
+      </svg>
+    </div>
+    <form class="pw-form rise" style="--i:1" id="pw-form" autocomplete="off" novalidate>
+      <input id="pw-input" class="clay-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="pw_ph" data-i18n-aria="pw_ph">
+      <button class="btn" type="submit" data-i18n="pw_btn"></button>
+    </form>
+    <p class="pw-msg" id="pw-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ============ 4. QUIZ ============ -->
+<section class="screen" id="s-quiz" hidden>
+  <div class="inner quiz fit">
+    <div class="howto glass rise" style="--i:0" data-i18n="quiz_howto"></div>
+    <div class="dots rise" style="--i:1" id="q-dots"></div>
+    <div class="q-card clay tilt" id="q-card">
+      <p class="q-num" id="q-num"></p>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="q-opts" id="q-opts"></div>
+      <p class="q-feedback" id="q-feedback" aria-live="polite"></p>
+    </div>
+    <div class="quiz-done" id="quiz-done" hidden>
+      <p class="script big-script" lang="en">Perfect!</p>
+      <p class="qd-all" id="qd-all"></p>
+      <p class="qd-best" data-i18n="quiz_best"></p>
+      <button class="btn" type="button" id="quiz-next" data-i18n="next_surprise"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. MUSEUM ============ -->
+<section class="screen" id="s-museum" hidden>
+  <div id="museum-mount"></div>
+  <div class="m-pill glass" id="m-seen" hidden></div>
+  <div class="m-hint glass" id="m-hint" hidden data-i18n="m_hint"></div>
+  <div class="m-view glass" id="m-view" hidden>
+    <button class="m-close" id="m-close" type="button" data-i18n-aria="m_close">✕</button>
+    <p class="m-count num" id="m-count"></p>
+    <h3 class="m-title" id="m-title"></h3>
+    <p class="m-note num" id="m-note"></p>
+    <div class="m-btns">
+      <button class="btn ghost sm" id="m-prev" type="button" data-i18n="m_prev"></button>
+      <button class="btn ghost sm" id="m-big" type="button" data-i18n="m_big"></button>
+      <button class="btn sm" id="m-next" type="button"></button>
+    </div>
+  </div>
+  <button class="btn m-sit" id="m-sit" type="button" hidden data-i18n="m_sit"></button>
+  <div class="m-bubble" id="m-bubble" hidden lang="en"><span>Happy birthday my love</span><small>Honu</small></div>
+  <div class="m-end" id="m-end" hidden>
+    <button class="btn ghost" id="m-stand" type="button" data-i18n="m_stand"></button>
+    <button class="btn" id="m-onward" type="button" data-i18n="next_surprise"></button>
+  </div>
+  <div class="m-intro" id="m-intro">
+    <div class="m-intro-card">
+      <p class="script m-intro-title rise" style="--i:0" lang="en">Our Museum</p>
+      <p class="m-intro-from rise" style="--i:1" data-i18n="m_from"></p>
+      <div class="howto glass rise" style="--i:2" data-i18n="m_howto"></div>
+      <button class="btn rise" style="--i:3" id="m-enter" type="button" disabled data-i18n="m_loading"></button>
+      <div class="m-error" id="m-error" hidden>
+        <p data-i18n="m_error"></p>
+        <button class="btn ghost" id="m-skip" type="button" data-i18n="m_skip"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. MAGAZINE ============ -->
+<section class="screen" id="s-magazine" hidden>
+  <div class="mag">
+    <div class="howto glass mag-hint rise" style="--i:0" data-i18n="mag_hint"></div>
+    <div class="mag-stage" id="mag-stage"></div>
+    <div class="mag-nav rise" style="--i:2">
+      <button class="round-btn" id="mag-prev" type="button" data-i18n-aria="prev">‹</button>
+      <span class="mag-count num" id="mag-count">1 / 12</span>
+      <button class="round-btn" id="mag-next" type="button" data-i18n-aria="next">›</button>
+      <button class="btn mag-onward" id="mag-onward" type="button" hidden data-i18n="next_surprise"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. GAME ============ -->
+<section class="screen" id="s-game" hidden>
+  <canvas id="game-canvas"></canvas>
+  <div class="g-score glass" id="g-score-box"><span class="num" id="g-score">0 / 20</span><i><b id="g-bar"></b></i></div>
+  <p class="g-line" id="g-line" aria-live="polite"></p>
+  <div class="overlay" id="g-intro">
+    <div class="ov-card glass">
+      <p class="script ov-title rise" style="--i:0" lang="en">Catch My Love</p>
+      <ul class="rules">
+        <li class="rise" style="--i:1"><span class="r-ic">👆</span><span data-i18n="g_r1"></span></li>
+        <li class="rise" style="--i:2"><span class="r-ic">💛</span><span data-i18n="g_r2"></span></li>
+        <li class="rise" style="--i:3"><span class="r-ic">🌹</span><span data-i18n="g_r3"></span></li>
+        <li class="rise" style="--i:4"><span class="r-ic">💔</span><span data-i18n="g_r4"></span></li>
+        <li class="rise" style="--i:5"><span class="r-ic">🏆</span><span data-i18n="g_r5"></span></li>
+      </ul>
+      <button class="btn rise" style="--i:6" id="g-start" type="button" data-i18n="g_start"></button>
+    </div>
+  </div>
+  <div class="overlay" id="g-win" hidden>
+    <div class="ov-card glass">
+      <p class="script ov-title" lang="en">You caught my heart</p>
+      <p class="ov-text" data-i18n="g_win"></p>
+      <button class="btn" id="g-onward" type="button" data-i18n="g_win_btn"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CAKE ============ -->
+<section class="screen" id="s-cake" hidden>
+  <div class="inner cake-screen fit">
+    <div class="howto glass cake-howto rise" style="--i:0" id="cake-howto">
+      <p class="ch-1" data-i18n="c_wish1"></p>
+      <p class="ch-2" data-i18n="c_wish2"></p>
+      <div class="chips"><span data-i18n="c_chip_tap"></span><span data-i18n="c_chip_enter"></span><span data-i18n="c_chip_mic"></span></div>
+      <p class="c-count" id="c-count" aria-live="polite"></p>
+    </div>
+    <div class="howto glass cut-howto" id="cut-howto" hidden>
+      <p class="ch-1" data-i18n="c_cut1"></p>
+      <p class="ch-2" data-i18n="c_cut2"></p>
+    </div>
+    <h2 class="hb-big script" id="hb-big" lang="en">Happy Birthday Monu</h2>
+    <div class="cake-stage rise" style="--i:1" id="cake-stage">
+      <div class="cake-wrap" id="cake-wrap"></div>
+      <svg class="cut-line" id="cut-line" aria-hidden="true"><line id="cut-l" x1="0" y1="0" x2="0" y2="0"/></svg>
+      <div class="knife" id="knife" aria-hidden="true">
+        <svg viewBox="0 0 40 150"><path d="M14 4c9 6 13 26 12 70H14z" fill="#E8EEF4" stroke="#9AA8B6" stroke-width="1.5"/><path d="M16 10c5 8 7 28 7 60" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/><rect x="10" y="72" width="20" height="8" rx="3" fill="#C9A24A"/><rect x="12" y="80" width="16" height="64" rx="7" fill="#7A3E2B"/><circle cx="20" cy="96" r="2.2" fill="#E8C68A"/><circle cx="20" cy="124" r="2.2" fill="#E8C68A"/></svg>
+      </div>
+    </div>
+    <button class="btn ghost mic-btn rise" style="--i:2" id="mic-btn" type="button" data-i18n="c_mic_btn"></button>
+  </div>
+</section>
+
+<!-- ============ 9. LETTER ============ -->
+<section class="screen" id="s-letter" hidden>
+  <div class="letter fit" lang="en">
+    <h2 class="l-title" id="l-title"></h2>
+    <div class="l-card glass"><span class="l-ic" aria-hidden="true"></span><div class="l-lines" id="l-lines"></div></div>
+    <svg class="l-draw" id="l-draw" viewBox="0 0 260 160" aria-hidden="true">
+      <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ln" pathLength="1" style="animation-delay:0s" d="M212 18a17 17 0 1 0 14 28 14 14 0 1 1-14-28z"/>
+        <path class="ln" pathLength="1" style="animation-delay:0.15s" d="M8 150c40-9 82-13 122-13s82 4 122 13"/>
+        <path class="ln" pathLength="1" style="animation-delay:0.4s" d="M56 122h148"/>
+        <path class="ln" pathLength="1" style="animation-delay:0.55s" d="M62 122v18"/>
+        <path class="ln" pathLength="1" style="animation-delay:0.6s" d="M198 122v18"/>
+        <path class="ln" pathLength="1" style="animation-delay:0.7s" d="M60 128h140"/>
+        <path class="ln" pathLength="1" style="animation-delay:0.9s" d="M112 63a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/>
+        <path class="ln" pathLength="1" style="animation-delay:1.1s" d="M114 57c-7 12-8 28-4 42s2 18-3 23"/>
+        <path class="ln" pathLength="1" style="animation-delay:1.25s" d="M115 76c-11 6-17 18-17 46"/>
+        <path class="ln" pathLength="1" style="animation-delay:1.4s" d="M143 47a13 13 0 1 0 26 0a13 13 0 1 0 -26 0"/>
+        <path class="ln" pathLength="1" style="animation-delay:1.6s" d="M144 43c2-12 23-14 25 0"/>
+        <path class="ln" pathLength="1" style="animation-delay:1.7s" d="M149 62c-8 3-12 9-13 18s-1 29 0 42"/>
+        <path class="ln" pathLength="1" style="animation-delay:1.8s" d="M163 62c10 4 16 16 16 32s-1 20-2 28"/>
+        <path class="ln" pathLength="1" style="animation-delay:2.05s" d="M140 75c-14 1-27 5-36 12c-2 2-3 5-2 8"/>
+      </g>
+      <path class="l-heart" d="M140 20c-3-5-11-2-8 4l8 8 8-8c3-6-5-9-8-4z" fill="#FFD36B"/>
+    </svg>
+    <p class="l-end" id="l-end">Happy birthday my love 💛</p>
+    <button class="btn l-again" id="l-again" type="button" data-i18n="l_next"></button>
+  </div>
+</section>
+
+<!-- ============ 10. THANK YOU ============ -->
+<section class="screen" id="s-thanks" hidden>
+  <div class="inner thanks fit">
+    <div class="ty-card tilt" id="ty-card">
+      <div class="ty-avatar rise" style="--i:1"><img src="assets/img/monu-card.jpg" alt="" decoding="async"></div>
+      <p class="ty-kicker rise" style="--i:2" data-i18n="ty_kicker"></p>
+      <h2 class="ty-title rise" style="--i:3" data-i18n="ty_title"></h2>
+      <p class="ty-msg rise" style="--i:4" data-i18n="ty_msg"></p>
+      <div class="ty-stats">
+        <div class="ty-stat clay t-mint rise" style="--i:5"><b class="num" id="ty-days">0</b><span data-i18n="ty_days"></span></div>
+        <div class="ty-stat clay t-ice rise" style="--i:6"><b class="num" id="ty-photos">31</b><span data-i18n="ty_photos"></span></div>
+        <div class="ty-stat clay t-lav rise" style="--i:7"><b>∞</b><span data-i18n="ty_love"></span></div>
+      </div>
+      <p class="ty-sig rise" style="--i:8" data-i18n="ty_sig"></p>
+    </div>
+    <button class="btn ty-again rise" style="--i:10" id="ty-again" type="button" data-i18n="again"></button>
+  </div>
+</section>
+
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="topbar">
+  <div class="lang glass" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button><button type="button" data-lang="bn" lang="bn">বাং</button>
+  </div>
+  <button class="mute glass" id="mute" type="button" data-i18n-aria="mute">
+    <!-- music note: this button only turns the song on/off, the sound effects stay -->
+    <svg class="i-on" viewBox="0 0 24 24"><path d="M9 17.5V6.2l10-2.2v11.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="16.5" cy="15.3" r="2.8"/><path d="M9 6.2l10-2.2v3L9 9.2z"/></svg>
+    <svg class="i-off" viewBox="0 0 24 24"><g opacity=".55"><path d="M9 17.5V6.2l10-2.2v11.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="16.5" cy="15.3" r="2.8"/></g><path d="M3.5 3.5l17 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lb-img" alt="">
+  <button class="lb-close mute glass" id="lb-close" type="button" data-i18n-aria="m_close">✕</button>
+</div>
+
+<!-- shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lockShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#C2185B" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="giftPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC6D5"/><stop offset="1" stop-color="#F48FB1"/></linearGradient>
+    <linearGradient id="giftLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB3C7"/><stop offset="1" stop-color="#EC7FA2"/></linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A24A"/><stop offset=".5" stop-color="#FFE08A"/><stop offset="1" stop-color="#C9A24A"/></linearGradient>
+    <symbol id="gift-body" viewBox="0 0 200 150">
+      <rect x="22" y="0" width="156" height="146" rx="14" fill="url(#giftPink)"/>
+      <rect x="22" y="0" width="156" height="18" fill="#D96C93" opacity=".35"/>
+      <rect x="88" y="0" width="24" height="146" fill="url(#ribbon)"/>
+      <circle cx="52" cy="50" r="5" fill="#fff" opacity=".55"/><circle cx="148" cy="96" r="5" fill="#fff" opacity=".55"/><circle cx="58" cy="116" r="4" fill="#fff" opacity=".45"/><circle cx="142" cy="36" r="4" fill="#fff" opacity=".45"/>
+      <rect x="30" y="24" width="10" height="100" rx="5" fill="#fff" opacity=".25"/>
+    </symbol>
+    <symbol id="gift-lid" viewBox="0 0 200 92">
+      <path d="M100 52c-14-26-52-40-56-18-3 16 30 20 56 18z" fill="#FFE08A" stroke="#C9A24A" stroke-width="3"/>
+      <path d="M100 52c14-26 52-40 56-18 3 16-30 20-56 18z" fill="#FFE08A" stroke="#C9A24A" stroke-width="3"/>
+      <rect x="10" y="50" width="180" height="40" rx="12" fill="url(#giftLid)"/>
+      <rect x="86" y="50" width="28" height="40" fill="url(#ribbon)"/>
+      <circle cx="100" cy="51" r="10" fill="#FFE08A" stroke="#C9A24A" stroke-width="3"/>
+      <rect x="18" y="56" width="70" height="6" rx="3" fill="#fff" opacity=".35"/>
+    </symbol>
+  </defs>
+</svg>
+
+<noscript><p style="position:fixed;inset:auto 0 40% 0;text-align:center;color:#fff;font:600 18px sans-serif">Please turn on JavaScript to open your surprise 💛</p></noscript>
+</body>
+</html>
