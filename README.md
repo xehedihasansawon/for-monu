@@ -57,7 +57,7 @@ git commit -m "Update"
 git push
 ```
 
-GitHub rebuilds the site in about a minute.
+GitHub rebuilds the site in about a minute. Phones keep a saved copy for up to 10 minutes, so after changing `app.js`, `style.css` or `museum.js`, also change the `?v=` number where they are loaded (`index.html`, and `museum.js` in `app.js`) so phones fetch the new files at once.
 
 Private preview before midnight (only for Honu): add `?preview=honu` to the link to skip the countdown,
 and `&step=museum` (or any screen name above) to jump to a screen, for example
