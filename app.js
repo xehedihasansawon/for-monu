@@ -1662,8 +1662,10 @@ function boot() {
   const params = new URLSearchParams(location.search);
   let start;
   // test mode skips the countdown (see it with ?step=countdown); live, it shows until midnight
-  start = !DEV && Date.now() < TARGET ? 'countdown' : 'wish';
-  if (DEV && SCREENS.includes(params.get('step'))) start = params.get('step');
+  // Honu's private preview on the live link: ?preview=honu skips the countdown, and &step= jumps to a screen
+  const preview = DEV || params.get('preview') === 'honu';
+  start = !preview && Date.now() < TARGET ? 'countdown' : 'wish';
+  if (preview && SCREENS.includes(params.get('step'))) start = params.get('step');
   go(start);
   // Try to start the song right away; browsers usually block this until the first tap.
   const p = music.play(); if (p && p.catch) p.catch(() => {});

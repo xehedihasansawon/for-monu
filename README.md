@@ -57,7 +57,11 @@ git commit -m "Update"
 git push
 ```
 
-GitHub rebuilds the site in about a minute. You can also upload changed files on github.com: open the repository → **Add file → Upload files**.
+GitHub rebuilds the site in about a minute.
+
+Private preview before midnight (only for Honu): add `?preview=honu` to the link to skip the countdown,
+and `&step=museum` (or any screen name above) to jump to a screen, for example
+https://xehedihasansawon.github.io/for-monu/?preview=honu&step=cake You can also upload changed files on github.com: open the repository → **Add file → Upload files**.
 
 ## Good to know
 
